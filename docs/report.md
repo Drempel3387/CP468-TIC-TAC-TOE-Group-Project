@@ -331,6 +331,7 @@ The Gemini agent talks to Google's `generateContent` REST endpoint using only th
 | `api/prompts.py` | `move_prompt(state)`: describes the board, the player's mark and the list of legal indices, and asks for a JSON object `{"move": <int>}` |
 | `agents/llm_agent.py` | `LLMAgent.choose_move(state)`: parses the reply, validates that the move is legal and raises an error otherwise |
 | `evaluation/gemini_benchmark.py` | Plays Gemini against the search agents with retries; illegal moves and unrecoverable API failures count as **forfeits** (a loss) |
+| `tests/test_gemini.py` | Unit tests using a fake client and a patched network call, so no API key or internet is needed: reply parsing, illegal or unusable replies, request contents, and HTTP and network error handling |
 
 #### Agent configuration
 
@@ -344,6 +345,18 @@ The Gemini agent talks to Google's `generateContent` REST endpoint using only th
 Gemini receives no search; it must reason about the position from the prompt alone, so it can pick illegal or poor moves. Its latency (seconds per move) is also several orders of magnitude higher than local search (milliseconds).
 
 ## Testing Results
+
+#### Unit Tests
+
+Along with the game-play testing, we also used Python's `unittest` framework to check if the different parts of our code were working properly (`python -m unittest discover tests`). In total we ran 94 tests which took around 3.950 seconds to complete, and all of them passed.
+
+| File | What it checks |
+|---|---|
+| `test_game.py` (30 tests) | Tests if the game rules are working properly, including all eight possible winning lines for both players, draws, illegal moves, 4×4 boards and shorter winning lines. It also checks the chance mechanics to make sure the probabilities add up to 1, the selected square has a 90% chance of being chosen, the last empty square is guaranteed, and the chance of a move going somewhere else is around 10%. We also tested the game loop to make sure wins and draws are handled correctly, illegal moves are rejected, and the same results can be repeated using a seed. |
+| `test_agents.py` (20 tests) | Checks if each agent can choose a legal move without changing the board, and if the Random agent gives the same results when using a seed. We also tested whether Minimax, Alpha-Beta and Expectiminimax can recognize an immediate winning move, and if Minimax and Alpha-Beta can block an opponent from winning. Other tests included checking if the search statistics were recorded, if Alpha-Beta evaluated fewer nodes than Minimax, if the heuristic was used when there was a depth limit, and if Alpha-Beta could draw against itself and avoid losing to Random. |
+| `test_gemini.py` (20 tests) | Tests how Gemini handles its responses, including whether it can read the replies properly and reject moves that are illegal or responses that aren't in the correct format. We also checked the information included in the prompts and requests, along with how it handles HTTP and network errors, without needing an actual API key or internet connection. |
+| `test_algorithms.py` (10 tests) | Tests whether Minimax and Alpha-Beta are working correctly |
+| `test_expectiminimax.py` (14 tests) | The search itself: at p = 1 it matches Alpha-Beta's value, it takes wins and blocks losses, a slip chance lowers the value of a sure win, values stay within −1 and +1, a finished game returns no move and invalid probabilities are rejected; plus a second set of chance-mechanics checks. |
 
 #### Experimental setup
 
