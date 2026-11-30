@@ -9,10 +9,18 @@ Requires Python 3.9 or newer (developed on 3.13).
 
 2. (Optional) Enable the Gemini agent. Get a free API key from Google AI Studio
    and set it in your shell (the program does not read .env automatically):
-       export GEMINI_API_KEY="your-key"
-       export GEMINI_MODEL="gemini-2.0-flash"      # optional
-   Without a key the game still works; Gemini simply isn't listed as an agent.
-   Gemini settings are documented in config/gemini_config.json.
+
+    Windows:
+
+    $env:GEMINI_API_KEY = "key" 
+
+    Mac, Linux:
+  
+    export GEMINI_API_KEY="your-key"
+    export GEMINI_MODEL="gemini-2.0-flash"      # optional
+
+  Without a key the game still works; Gemini simply isn't listed as an agent.
+  Gemini settings are documented in config/gemini_config.json.
 
 
 RUNNING
