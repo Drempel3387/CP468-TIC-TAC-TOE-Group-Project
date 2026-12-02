@@ -5,7 +5,7 @@
 | **Course** | CP468 – Artificial Intelligence |
 | **Project** | Multi-Agent Decision Making in Games |
 | **Group** | Group 1 |
-| **Members** | Adom, Michelle (ID: 169054298) · Couto, Marie (ID: 169078846) · Glennie, Robert (ID: ________) · Mongeon, Ethan (ID: ________) · Rempel, Devon (ID: ________) |
+| **Members** | Adom, Michelle (ID: 169054298) · Couto, Marie (ID: 169078846) · Glennie, Robert (ID: ________) · Mongeon, Ethan (ID: 169056502) · Rempel, Devon (ID: ________) |
 | **Date** | November 25, 2026 |
 
 ## Contents
@@ -36,6 +36,14 @@ The project is split into layers that depend only on the layer below, so every a
 | Evaluation | `evaluation/` | Benchmarks, metrics, scalability study, plots |
 
 `main.py` supports both required modes: **Human vs AI** and **AI vs AI**.
+
+### Game Board and User Interface
+
+The game board and user interface provide the foundation for the Tic-Tac-Toe application. The board manages the game state, validates player moves, and checks for wins or draws by evaluating rows, columns, and diagonals. It also ensures players cannot select occupied positions
+
+A terminal based interface was developed to allow users to interact with the game through a terminal. The main menu offers two gameplay modes: Human vs AI, and AI vs AI. During gameplay, the interface displays the board, tracks player turns, and announces the final result
+
+The game was designed with a modular structure, keeping the game mechanics separate from the AI algorithms. This allows different agents like Minimax, Alpha-Bet, Expectiminimax, and Gemini to use the same game environment without requiring changes to the core game logic
 
 #### Data structures
 
